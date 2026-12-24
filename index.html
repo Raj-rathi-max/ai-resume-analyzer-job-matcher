@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CareerLens: browser-based resume and job-description analysis with transparent skill matching and ATS readability checks.">
+<meta name="theme-color" content="#112f33"><title>CareerLens | Resume intelligence</title>
+<style>:root{--bg:#f4f6f3;--panel:#fff;--ink:#172e30;--muted:#607477;--dark:#112f33;--dark2:#193b3e;--mint:#d5edab;--green:#087d71;--green-dark:#14675d;--line:#dce5df;--amber:#9a5d11;--amber-bg:#fff5dd;--red:#a52f3b;--red-bg:#fff0f0;--shadow:0 7px 20px #153d3610;--radius:16px;--sidebar:242px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e2b14d;outline-offset:3px}a{color:var(--green-dark)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.14;letter-spacing:-1.5px;font-weight:800}h2{font-size:19px;line-height:1.25;letter-spacing:-.35px}h3{font-size:15px;line-height:1.35}p{overflow-wrap:anywhere}.muted{color:var(--muted)}.small{font-size:12px}.kicker{color:var(--green-dark);font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}.skip{position:absolute;left:16px;top:-60px;padding:12px;background:white;z-index:10}.skip:focus{top:12px}.shell{min-height:100vh}.sidebar{height:100vh;width:var(--sidebar);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;background:var(--dark);color:#e6f4ee;padding:25px 18px 20px;z-index:5}.brand{display:flex;align-items:center;gap:10px;margin:2px 6px 31px;text-decoration:none;color:#fff}.logo{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--dark);display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 3px 10px #0002}.brand strong{display:block;font-size:20px;font-weight:820;letter-spacing:-.7px}.brand small{font-size:9px;letter-spacing:1.6px;color:#b9d4c8;font-weight:700}.workspace{display:flex;align-items:center;gap:10px;border:1px solid #315052;border-radius:12px;padding:12px;margin-bottom:26px;background:#ffffff04}.avatar{width:35px;height:35px;flex:none;border-radius:9px;background:#42625d;display:grid;place-items:center;font-weight:800;color:#daf2c2}.workspace b{display:block;font-size:12px}.workspace small{color:#abc8c1;font-size:11px}.nav-title{padding:0 10px;color:#a2bdb7;font-size:10px;letter-spacing:1.15px;font-weight:750;margin:9px 0}.nav{display:grid;gap:6px}.nav button{background:none;color:#c7ded9;border:0;border-radius:8px;text-align:left;padding:13px 12px;display:flex;gap:12px;align-items:center;font-weight:650;font-size:13px;white-space:nowrap}.nav button:hover{background:#ffffff10}.nav button.active{background:var(--mint);color:#173631}.nav-icon{width:20px;text-align:center;font-size:16px}.nav .count{margin-left:auto;font-size:11px;border-radius:5px;background:#ffffff14;padding:1px 5px}.nav .active .count{background:#14393112}.sidefoot{margin-top:auto;border-top:1px solid #3e5556;padding:15px 7px 0;display:flex;gap:11px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;background:#9fe2b7;box-shadow:0 0 0 4px #9fe2b728;flex:none}.sidefoot b{font-size:12px}.sidefoot small{display:block;color:#adc8c0;font-size:10px}.main{margin-left:var(--sidebar);padding:0 30px 22px;max-width:1920px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:26px;gap:12px}.bread{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:9px}.bread strong{color:var(--ink);font-weight:700}.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:7px 12px;background:#e7f1e4;color:#245e45;font-weight:700;font-size:11px;white-space:nowrap}.status-pill .dot{width:7px;height:7px;box-shadow:none;background:#27866c}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}.heading .kicker{margin-bottom:7px}.heading p{margin-top:9px;color:var(--muted);max-width:680px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:10px 15px;border:1px solid var(--line);background:white;color:var(--green-dark);border-radius:9px;font-weight:750;text-decoration:none;line-height:1.2;white-space:nowrap}.btn:hover{background:#f2f9f4}.btn.primary{background:var(--green-dark);color:white;border-color:var(--green-dark)}.btn.primary:hover{background:#0e544b}.btn.subtle{background:#f1f6ed}.btn:disabled{opacity:.48;cursor:not-allowed}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);gap:18px;align-items:center;background:#e6f0dd;border:1px solid #cbdcc5;border-radius:var(--radius);padding:23px 25px;margin-bottom:22px}.hero h2{font-size:23px;line-height:1.3;letter-spacing:-.75px}.hero p{margin-top:7px;color:#4e6860;max-width:740px}.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-meta div{background:#ffffff80;padding:11px;border-radius:10px;border:1px solid #cadac3}.hero-meta strong{font-size:23px;display:block;line-height:1.1}.hero-meta span{font-size:11px;color:#507063}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:19px 21px 13px}.panel-head p{color:var(--muted);font-size:12px;margin-top:3px}.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.input-card{padding:19px 20px;display:flex;flex-direction:column;min-width:0}.input-card h2{display:flex;align-items:center;gap:9px}.step{display:inline-grid;place-items:center;background:#e7f2dc;color:#32684c;border-radius:8px;width:27px;height:27px;font-weight:800;font-size:13px;flex:none}.input-card .desc{color:var(--muted);font-size:12px;margin:6px 0 15px}.input-card label{display:block;font-weight:700;font-size:12px;margin:0 0 7px}.upload{display:flex;align-items:center;justify-content:space-between;border:1px dashed #a6c4ab;background:#f8fbf5;border-radius:10px;padding:9px 11px;gap:8px;margin-bottom:11px;min-height:52px}.upload strong{font-size:12px;display:block}.upload small{font-size:10px;color:var(--muted);display:block;overflow-wrap:anywhere}.upload .btn{font-size:11px;min-height:32px;padding:8px 10px}.upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.selectline{display:flex;align-items:center;gap:8px;margin-bottom:11px;min-height:52px;background:#f8fbf5;border:1px solid var(--line);border-radius:10px;padding:9px 11px}.selectline label{margin:0;white-space:nowrap}.selectline select{min-width:0;flex:1}.input-card textarea{width:100%;min-height:200px;resize:vertical;border:1px solid #cbdad3;background:#fdfefd;border-radius:10px;padding:13px;line-height:1.5;font-size:13px;color:var(--ink);outline-offset:2px}.textarea-footer{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:9px;font-size:11px;color:var(--muted)}.linkbutton{border:0;background:none;color:var(--green-dark);font-weight:700;padding:2px 4px}.actions{display:flex;justify-content:space-between;align-items:center;padding:13px 0 23px;gap:12px}.actions .note{font-size:12px;color:var(--muted)}.action-buttons{display:flex;gap:8px;flex:none}.error{color:var(--red);background:var(--red-bg);border-radius:8px;padding:9px 12px;margin-bottom:12px}.section-top{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-bottom:15px}.section-top .muted{font-size:12px;margin-top:3px}.result-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.metrics{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}.metric{padding:17px 16px;min-height:126px}.metric.primarymetric{background:var(--dark2);border-color:var(--dark2);color:white}.metric .label{font-size:12px;color:var(--muted);font-weight:700}.metric.primarymetric .label,.metric.primarymetric .micro{color:#c1ddd2}.metric strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-1px;margin:4px 0 5px;font-weight:810;font-variant-numeric:tabular-nums}.metric .micro{font-size:11px;color:var(--muted)}.bar{height:7px;background:#e9eeea;border-radius:20px;overflow:hidden;margin:11px 0 5px}.bar span{height:100%;display:block;border-radius:20px;background:#1c8a78;transition:width .2s}.primarymetric .bar{background:#ffffff28}.primarymetric .bar span{background:var(--mint)}.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-bottom:16px}.listbody{padding:0 21px 19px}.require-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid #e9eeea;align-items:center}.require-row:last-child{border:0}.require-row b{font-size:13px}.require-row small{display:block;font-size:11px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;gap:4px;border-radius:50px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap;color:#31654c;background:#e4f2e8}.badge.missing,.badge.fail{background:var(--red-bg);color:var(--red)}.badge.learning,.badge.review{background:var(--amber-bg);color:var(--amber)}.badge.neutral{background:#edf1f0;color:#526763}.badge.req{background:#eff3ec;color:#53705a;margin-left:4px}.chips{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px}.chip{border-radius:6px;padding:5px 7px;font-size:11px;background:#eef4ee;color:#38665c;font-weight:600}.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:0 21px 11px}.filter{border:1px solid var(--line);background:#f8faf8;color:#56716d;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700}.filter.active{border-color:#b3cfb6;background:#e5f1df;color:#285e49}.empty{color:var(--muted);padding:22px 0;text-align:center}.ats-list{padding:0 21px 17px}.checkrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;border-bottom:1px solid #e9eeea;padding:11px 0;align-items:start}.checkrow:last-child{border:0}.checkrow .symbol{font-size:13px;font-weight:800;background:#e5f2e5;color:#2c7351;border-radius:6px;width:23px;height:23px;display:grid;place-items:center}.checkrow .symbol.review{background:var(--amber-bg);color:var(--amber)}.checkrow .symbol.fail{background:var(--red-bg);color:var(--red)}.checkrow b{font-size:12px}.checkrow p{font-size:11px;color:var(--muted);margin-top:2px}.similarity-panel{padding:20px 21px;margin-bottom:16px}.simgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}.similarity-panel label{font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:9px}.similarity-panel label b{font-variant-numeric:tabular-nums}.similarity-panel .bar{margin:7px 0}.similarity-panel p{font-size:11px;color:var(--muted)}.recommendations{margin-bottom:16px}.reclist{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 21px 21px}.rec{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;background:#fbfcfa}.rec b{font-size:13px;display:block;margin:6px 0 3px}.rec p{font-size:12px;color:var(--muted)}.bench-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 20px 16px}.bench-head input,.bench-head select,select{border:1px solid #cad8d2;border-radius:8px;background:white;padding:8px;color:var(--ink);min-height:36px}.bench-head input{flex:1;min-width:160px}.table-wrap{overflow:auto;max-width:100%;border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius)}table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}th{color:#526964;background:#f2f6f1;letter-spacing:.25px;font-weight:750;white-space:nowrap}td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:middle}td strong{display:block;font-size:12px}td .small{display:block}.bench-table td:first-child{white-space:nowrap}.bench-table .btn{font-size:11px;padding:7px 9px;min-height:29px}.table-wrap tbody tr:hover{background:#f8fbf7}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.method-grid .panel{padding:20px}.method-grid h2{margin-bottom:10px}.method-grid p,.method-grid li{color:var(--muted);font-size:13px}.method-grid ul{padding-left:18px}.method-grid li{margin:7px 0}.note-box{background:#fff9e9;border:1px solid #f0dcaa;color:#73531d;padding:14px;border-radius:11px;font-size:12px;margin:17px 0}.footer{color:var(--muted);font-size:11px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);margin-top:24px}.notice{font-size:12px;color:#526964;background:#f0f4ec;border-radius:10px;padding:12px 14px;margin:10px 0 18px}.status-line{min-height:20px;color:var(--green-dark);font-size:12px}.help-inline{font-size:11px;color:var(--muted);margin-top:8px}.match-section{scroll-margin-top:15px}.sticky-label{white-space:nowrap}
+@media(max-width:1200px){:root{--sidebar:216px}.main{padding:0 23px 18px}.metric strong{font-size:29px}.metric{padding:15px 12px}.hero{padding:20px}.sidebar{padding:22px 14px}.heading{align-items:flex-start}.input-card{padding:16px}.input-grid{gap:12px}}
+@media(max-width:980px){.sidebar{width:190px;padding:20px 12px}.brand{margin-left:0}.brand strong{font-size:17px}:root{--sidebar:190px}.main{padding:0 17px 18px}.metrics{grid-template-columns:1fr 1fr}.input-grid,.grid2{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-meta{max-width:350px}}
+@media(max-width:700px){:root{--sidebar:0px}.sidebar{position:static;width:100%;height:auto;min-height:0;padding:15px 14px 11px}.brand{margin:0 0 12px}.logo{width:35px;height:35px;font-size:20px}.brand strong{font-size:19px}.brand small{font-size:8px}.workspace,.sidefoot,.nav-title{display:none}.nav{display:flex;flex-wrap:wrap;gap:5px}.nav button{font-size:11px;padding:8px;gap:5px;flex:1;min-height:36px;justify-content:center}.nav-icon{font-size:12px;width:15px}.nav .count{display:none}.main{margin:0;padding:0 14px 16px}.top{height:51px;margin-bottom:18px}.bread{font-size:11px;gap:5px}.status-pill{font-size:10px;padding:5px 8px}.heading{flex-direction:column;gap:10px;margin-bottom:17px}.heading h1{font-size:32px}.heading p{font-size:13px}.hero{padding:16px;gap:13px;margin-bottom:16px}.hero h2{font-size:20px}.hero p{font-size:12px}.hero-meta strong{font-size:19px}.hero-meta div{padding:9px}.input-card{padding:15px}.input-card textarea{min-height:180px}.actions{align-items:flex-start;flex-wrap:wrap;padding:12px 0 18px}.action-buttons{width:100%;flex:initial}.action-buttons .primary{flex:1}.section-top{align-items:flex-start;flex-direction:column}.result-tools{justify-content:flex-start}.metrics{gap:9px}.metric{min-height:112px;padding:13px 10px}.metric strong{font-size:27px}.metric .label{font-size:11px}.metric .micro{font-size:10px}.panel-head{padding:17px 15px 11px}.listbody,.ats-list{padding:0 15px 15px}.filters{padding:0 15px 8px}.similarity-panel{padding:16px 15px}.simgrid,.reclist,.method-grid{grid-template-columns:1fr}.reclist{padding:0 15px 15px}.method-grid .panel{padding:16px}.bench-head{padding:8px 14px 13px}.bench-head input{flex-basis:100%}.bench-head select{flex:1}.table-wrap{overflow-x:auto}.bench-table{min-width:650px}.footer{font-size:10px}.require-row{grid-template-columns:minmax(0,1fr) auto}.badge.req{margin-left:0}.result-tools .btn{min-height:35px;font-size:11px;padding:8px}}
+@media(max-width:360px){.main{padding:0 10px}.nav button{font-size:10px;padding:6px}.metric strong{font-size:24px}.metric .label{font-size:10px}.hero{padding:13px}.top .bread{font-size:10px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" aria-label="CareerLens navigation">
+<a class="brand" href="#workspace" id="brand"><span class="logo" aria-hidden="true">C↗</span><div><strong>CareerLens</strong><small>RESUME INTELLIGENCE</small></div></a>
+<div class="workspace"><span class="avatar">CL</span><div><b>Candidate workspace</b><small>Private analysis</small></div></div>
+<div class="nav-title">WORKSPACE</div>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="workspace"><span class="nav-icon" aria-hidden="true">◈</span> Analyzer</button>
+<button data-page="benchmark"><span class="nav-icon" aria-hidden="true">▦</span> Evaluation cases <span class="count">36</span></button>
+<button data-page="method"><span class="nav-icon" aria-hidden="true">◎</span> Methodology</button>
+</nav>
+<div class="sidefoot"><span class="dot"></span><div><b>Browser engine ready</b><small>Local analysis · no server</small></div></div>
+</aside>
+<main id="main" class="main">
+<header class="top"><div class="bread"><span>Workspace</span><span>/</span><strong id="crumb">Resume analyzer</strong></div><span class="status-pill"><span class="dot"></span> Local &amp; private</span></header>
+<section id="page-workspace">
+<div class="heading"><div><div class="kicker">CAREER WORKSPACE</div><h1>Resume &amp; job analyzer</h1><p>Compare your resume against a target job, inspect matching evidence and find honest, actionable ways to improve your application.</p></div><button class="btn" id="example">↺ Load example</button></div>
+<div class="hero"><div><h2>Find the signal in your experience.</h2><p>Transparent NLP, concept-aware matching and ATS readability checks. Built for candidate self-review, not hiring decisions.</p></div><div class="hero-meta"><div><strong id="skill-count">94</strong><span>Skill concepts</span></div><div><strong>36</strong><span>Authored cases</span></div></div></div>
+<div class="input-grid">
+<article class="panel input-card"><h2><span class="step">1</span> Your resume</h2><p class="desc">Upload a document or paste the text you want to review.</p>
+<div class="upload"><div><strong>Import a resume</strong><small id="file-info">PDF, DOCX, TXT, MD · up to 8 MB</small></div><button class="btn" id="choose-file">↑ Upload file</button><input aria-label="Upload resume file" id="file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></div>
+<label for="resume">Resume text</label><textarea id="resume" maxlength="45000" placeholder="Paste your resume here…" spellcheck="false"></textarea><div class="textarea-footer"><span id="resume-count">0 words</span><button class="linkbutton" id="clear-resume">Clear text</button></div></article>
+<article class="panel input-card"><h2><span class="step">2</span> Target job</h2><p class="desc">Paste the actual description, or use an authored role example.</p>
+<div class="selectline"><label for="role-select">Example role</label><select id="role-select"><option value="">Select a role…</option></select></div>
+<label for="jd">Job description</label><textarea id="jd" maxlength="30000" placeholder="Paste job responsibilities and requirements here…" spellcheck="false"></textarea><div class="textarea-footer"><span id="jd-count">0 words</span><button class="linkbutton" id="clear-jd">Clear text</button></div></article>
+</div>
+<div class="actions"><div><p class="note">◉ Your inputs stay in this browser tab. No account, API key or upload to a server.</p><p id="message" class="status-line" role="status" aria-live="polite"></p></div><div class="action-buttons"><button class="btn" id="reset">Reset all</button><button class="btn primary" id="analyze">✦ Analyze match</button></div></div>
+<div id="error" class="error" role="alert" hidden></div>
+<div id="empty-results" class="notice" hidden>Enter a resume and a job description, then select Analyze match to generate your report.</div>
+<section id="results" class="match-section" aria-label="Analysis results" hidden>
+<div class="section-top"><div><h2>Match overview</h2><p class="muted" id="result-caption">Example analysis · deterministic scoring</p></div><div class="result-tools"><button class="btn" id="copy-report">Copy recommendations</button><button class="btn" id="export-csv">↓ Skills CSV</button><button class="btn primary" id="export-json">↓ Report JSON</button></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid2">
+<article class="panel"><div class="panel-head"><div><h2>Skill gap analysis</h2><p>Required and preferred skills, with matching resume evidence.</p></div><span class="badge neutral" id="skill-total"></span></div><div class="filters" id="skill-filters"><button class="filter active" data-skill="all">All</button><button class="filter" data-skill="Mentioned">Matched</button><button class="filter" data-skill="Missing">Missing</button><button class="filter" data-skill="Learning">Learning</button></div><div class="listbody" id="skill-list"></div></article>
+<article class="panel"><div class="panel-head"><div><h2>ATS readability checks</h2><p>Text-based compatibility signals, not an ATS acceptance prediction.</p></div><span class="badge neutral" id="ats-count"></span></div><div class="ats-list" id="ats-list"></div></article>
+</div>
+<article class="panel similarity-panel"><h2>Why the score looks this way</h2><div class="simgrid" id="similarities"></div><p id="formula" class="help-inline"></p></article>
+<article class="panel recommendations"><div class="panel-head"><div><h2>Improvement recommendations</h2><p>Evidence-based suggestions that never invent qualifications, experience or achievements.</p></div></div><div class="reclist" id="recommendations"></div></article>
+<div class="notice">Scores are directional self-review heuristics. CareerLens does not predict interview selection, screen candidates for employers, or replace human assessment. The approach does not explicitly score demographic attributes; text-based heuristics are not validated for fairness.</div>
+</section>
+</section>
+<section id="page-benchmark" hidden>
+<div class="heading"><div><div class="kicker">QUALITY LAB</div><h1>Evaluation case library</h1><p>Run synthetic regression fixtures covering twelve roles and three alignment levels. Inspect actual outputs against authored expected labels.</p></div><button class="btn primary" id="run-benchmark">▶ Run all 36 cases</button></div>
+<div id="benchmark-metrics" class="metrics"></div>
+<article class="panel"><div class="panel-head"><div><h2>Regression evidence</h2><p>Expected alignment bands and skill states are authored before evaluation. Agreement is not real-world model accuracy.</p></div><button id="export-bench" class="btn">↓ Export CSV</button></div>
+<div class="bench-head"><input type="search" id="bench-search" aria-label="Search evaluation cases" placeholder="Search role, case ID or domain"><select id="bench-domain" aria-label="Filter by domain"><option value="all">All domains</option></select><select id="bench-variant" aria-label="Filter by alignment"><option value="all">All variants</option><option>Aligned</option><option>Partial</option><option>Mismatch</option></select><span class="muted small" id="case-count"></span></div>
+<div class="table-wrap"><table class="bench-table"><thead><tr><th>Case</th><th>Role / variant</th><th>Expected</th><th>Actual</th><th>Score</th><th>Regression</th><th>Inspect</th></tr></thead><tbody id="benchmark-table"></tbody></table></div></article>
+<div class="note-box"><b>Evaluation boundary:</b> These 36 examples are synthetic, balanced for regression coverage, and not an independently validated hiring or ATS benchmark. They do not establish fairness or candidate-selection accuracy.</div>
+</section>
+<section id="page-method" hidden>
+<div class="heading"><div><div class="kicker">DOCUMENTATION</div><h1>How CareerLens works</h1><p>Understand the calculation, privacy model and limitations before using a report.</p></div></div>
+<div class="method-grid">
+<article class="panel"><h2>01 · ATS compatibility</h2><p>Eight weighted text-readability signals total 100: contact 15, summary 10, experience or projects 20, skills 15, education 10, quantified evidence 15, bullets 10 and extractable text/length 5. Partial checks earn half weight.</p><p style="margin-top:12px">This does not inspect page geometry, font, images, header/footer placement or a specific vendor's ATS rules.</p></article>
+<article class="panel"><h2>02 · Weighted skill coverage</h2><p>94 canonical skills and aliases are extracted from the job. Required skills receive weight 2 and preferred weight 1. Mentioned skills earn full credit, explicit learning earns 35%, and missing or negated skills earn zero. Evidence quotes the actual resume line.</p><p style="margin-top:12px">Unrecognized skill concepts are not counted. Job descriptions that contain no recognized skills fall back to lexical similarity.</p></article>
+<article class="panel"><h2>03 · NLP &amp; concept matching</h2><p>Text is normalized, tokenized, filtered for stop words and lightly stemmed. TF-IDF cosine compares terms across two documents. Concept-vector cosine compares recognized skill concepts and synonyms. Combined similarity is 40% lexical + 60% concept when skills exist.</p><p style="margin-top:12px">This is transparent rule-based NLP and concept similarity, not an embedding model, LLM or external AI inference.</p></article>
+<article class="panel"><h2>04 · Match &amp; recommendations</h2><p>Match score = 75% weighted skill coverage + 25% combined similarity. Bands: strong ≥70, partial ≥40, limited below 40. This is a self-review score, not a hiring decision or probability.</p><p style="margin-top:12px">Recommendations flag missing evidence, distinguish learning from experience, and suggest structural improvements. They do not create or certify skills.</p></article>
+<article class="panel"><h2>05 · Local file processing</h2><p>Plain text and Markdown are read directly. DOCX text is extracted from its Word document XML. Text-based PDF files use a locally hosted PDF.js parser, loaded only on demand. Scanned PDFs require OCR elsewhere before pasting text. Files are limited to 8 MB and PDFs to 25 pages.</p><p style="margin-top:12px">No resume or job description is sent to any service. Data is held in the tab, and reset clears it. Export files are generated locally at your request.</p></article>
+<article class="panel"><h2>06 · Benchmark &amp; deployment</h2><p>36 authored synthetic fixtures across twelve roles, each aligned, partial and mismatched. Tests check expected bands and specified skill states. The public build is statically served by Render's CDN and requires no running Python or Node server.</p><p style="margin-top:12px"><a href="https://github.com/Raj-rathi-max/ai-resume-analyzer-job-matcher" target="_blank" rel="noopener noreferrer">View source and tests</a> · <a href="release.json" target="_blank" rel="noopener noreferrer">Release metadata</a></p></article>
+</div>
+</section>
+<footer class="footer"><span>CareerLens · AI-assisted portfolio project by Raj Rathi</span><span>Browser-local analysis · Synthetic examples · v1.0</span></footer>
+</main></div>
+<script id="engine">(function(root) {
+'use strict';
+const DOMAIN = {
+'Python':['python','python3'],'JavaScript':['javascript','js','ecmascript'],'TypeScript':['typescript','ts'],'React':['react','react.js','reactjs'],'Node.js':['node.js','nodejs','node js'],'HTML':['html','html5'],'CSS':['css','css3'],'FastAPI':['fastapi','fast api'],'REST APIs':['rest api','rest apis','restful api','restful services','api development'],'SQL':['sql','structured query language','postgresql','mysql','sqlite'],'PostgreSQL':['postgresql','postgres'],'Git':['git','version control'],'GitHub Actions':['github actions','ci/cd','continuous integration','continuous delivery'],'Docker':['docker','containerization','containers'],'Kubernetes':['kubernetes','k8s'],'AWS':['aws','amazon web services'],'Azure':['azure','microsoft azure'],'GCP':['gcp','google cloud platform'],'Linux':['linux','unix'],'Pandas':['pandas'],'NumPy':['numpy'],'scikit-learn':['scikit-learn','scikit learn','sklearn'],'Machine learning':['machine learning','ml modeling','predictive modeling'],'NLP':['nlp','natural language processing','text analytics'],'LLM evaluation':['llm evaluation','large language model evaluation','model response evaluation','ai response evaluation','response ranking'],'RLHF':['rlhf','reinforcement learning from human feedback','preference optimization'],'Prompt engineering':['prompt engineering','prompt design','prompt optimization'],'RAG':['rag','retrieval augmented generation','retrieval-augmented generation'],'Embeddings':['embeddings','vector embeddings','semantic embeddings'],'PyTorch':['pytorch','torch'],'TensorFlow':['tensorflow','keras'],'Hugging Face':['hugging face','huggingface','transformers'],'Data annotation':['data annotation','data labeling','data labelling','labeling datasets'],'Quality assurance':['quality assurance','qa testing','quality checks','quality audits','quality control'],'Unit testing':['unit testing','unit tests','pytest','jest','automated testing'],'Test automation':['test automation','automated test scripts','selenium','playwright','cypress'],'Excel':['excel','microsoft excel','spreadsheets'],'Power BI':['power bi','powerbi'],'Tableau':['tableau'],'Data visualization':['data visualization','data visualisation','dashboards','dashboarding'],'Data cleaning':['data cleaning','data cleansing','data preprocessing','data preparation'],'ETL':['etl','extract transform load','data pipelines'],'Statistical analysis':['statistical analysis','statistics','hypothesis testing','statistical testing'],'A/B testing':['a/b testing','ab testing','split testing'],'Data analysis':['data analysis','data analytics','analytical reporting'],'Project management':['project management','project planning','delivery management'],'Agile':['agile','scrum','kanban'],'Jira':['jira'],'Stakeholder communication':['stakeholder communication','stakeholder management','stakeholder engagement'],'Customer support':['customer support','customer service','helpdesk','help desk'],'CRM':['crm','customer relationship management','salesforce','hubspot'],'Ticket triage':['ticket triage','incident triage','support tickets'],'Business process automation':['business process automation','workflow automation','process automation','business automation'],'Documentation':['documentation','technical writing','sop writing','process documentation'],'Research':['research','literature review','desk research'],'Cybersecurity':['cybersecurity','cyber security','information security'],'Incident response':['incident response','security incidents'],'SIEM':['siem','security information and event management','splunk'],'Threat analysis':['threat analysis','threat intelligence','threat detection'],'Access control':['access control','iam','identity and access management'],'Network security':['network security','firewall','firewalls'],'Risk assessment':['risk assessment','risk analysis','risk management'],'Figma':['figma'],'UX research':['ux research','user research','usability testing'],'UI design':['ui design','user interface design','interface design'],'Accessibility':['accessibility','wcag','accessible design'],'Photoshop':['photoshop','adobe photoshop'],'Video editing':['video editing','premiere pro','davinci resolve','final cut pro'],'Image annotation':['image annotation','bounding boxes','image segmentation','polygon annotation'],'Audio transcription':['audio transcription','speech transcription','transcription','asr evaluation'],'Translation QA':['translation qa','translation quality','translation accuracy','localization qa'],'Multimodal evaluation':['multimodal evaluation','multimodal qa','image quality assessment','visual quality assessment'],'WER/CER':['wer','cer','word error rate','character error rate'],'Data privacy':['data privacy','privacy compliance','gdpr','pii handling'],'Technical support':['technical support','troubleshooting','technical troubleshooting'],'Monitoring':['monitoring','observability','metrics monitoring'],'Financial analysis':['financial analysis','financial modeling','financial modelling'],'Budgeting':['budgeting','budget planning','cost control'],'Reporting':['reporting','report generation','management reporting'],'Copywriting':['copywriting','content writing','content creation'],'SEO':['seo','search engine optimization'],'Content strategy':['content strategy','editorial strategy'],'Social media':['social media','social media marketing'],'Communication':['communication','written communication','verbal communication'],'Problem solving':['problem solving','problem-solving'],'Leadership':['leadership','team leadership'],'Bilingual review':['bilingual review','multilingual review','language review'],'Data validation':['data validation','validation checks','schema validation'],'Accessibility testing':['accessibility testing','screen reader testing'],'Cloud computing':['cloud computing','cloud services'],'Terraform':['terraform','infrastructure as code'],'Scripting':['scripting','shell scripting','bash'],'Spreadsheet formulas':['spreadsheet formulas','excel formulas','pivot tables','vlookup','xlookup'],'Computer use agents':['computer use agents','computer use agent','cua','agent trajectories','trajectory evaluation']
+};
+const aliases=Object.entries(DOMAIN).flatMap(([name,terms])=>terms.map(a=>[a,name])).sort((a,b)=>b[0].length-a[0].length);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const clean=t=>String(t??'').normalize('NFKC').replace(/\r\n?/g,'\n').replace(/[‐‑‒–—]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\u00a0/g,' ');
+const lower=t=>clean(t).toLowerCase();
+const patterns=Object.fromEntries(Object.entries(DOMAIN).map(([k,v])=>[k,new RegExp('(?<![\\p{L}\\p{N}])(?:'+v.map(x=>esc(x).replace(/ /g,'[\\s-]+')).join('|')+')(?![\\p{L}\\p{N}])','giu')]));
+function detect(line, name){return [...line.matchAll(patterns[name])];}
+function jobSkills(jd){
+ const found=new Map();let weight=2;
+ for(const line of clean(jd).split(/\n|;/)){
+  const l=lower(line).trim();if(!l)continue;
+  if(/^(?:preferred|nice[ -]to[ -]have|desirable|bonus|optional)(?:\s+\w+){0,3}\s*:?$/.test(l))weight=1;
+  if(/^(?:required|requirements|must[ -]have|essential|qualifications|responsibilities)(?:\s+\w+){0,3}\s*:?$/.test(l))weight=2;
+  const w=/\b(?:preferred|nice[ -]to[ -]have|bonus|desirable|optional|a plus)\b/.test(l)?1:/\b(?:required|must|essential)\b/.test(l)?2:weight;
+  if(/\b(?:not required|no requirement for|not necessary|no experience required|no prior experience required)\b/.test(l))continue;
+  for(const name of Object.keys(DOMAIN))if(detect(line,name).length){const prev=found.get(name);if(!prev||w>prev.weight)found.set(name,{name,weight:w,priority:w===2?'Required':'Preferred',source:line.trim().slice(0,200)});}
+ }
+ return [...found.values()].sort((a,b)=>b.weight-a.weight||a.name.localeCompare(b.name));
+}
+function resumeSkills(text){
+ const found=new Map();
+ for(const line of clean(text).split('\n')){
+  for(const name of Object.keys(DOMAIN)){
+   for(const m of detect(line,name)){
+    const before=lower(line.slice(Math.max(0,m.index-55),m.index));const after=lower(line.slice(m.index+m[0].length,m.index+m[0].length+36));
+    const absent=/(?:\bno\s+(?:prior\s+)?(?:experience|knowledge|skills?)\s+(?:with|in|of)\s*|\bnot\s+(?:familiar|experienced|proficient)\s+(?:with|in)\s*|\bwithout\s+(?:experience\s+(?:in|with)\s*)?|\bnever\s+(?:used|worked\s+with)\s*|\black\s+(?:of\s+)?)(?:[\w /,+-]+,\s*)?$/.test(before)||/^\s*\(?(?:no experience|not learned|not used)\b/.test(after);
+    if(absent)continue;
+    const learning=/(?:\b(?:learning|studying|exploring|beginner in|interested in|currently learning|training in|basic knowledge of|familiar with)\s*(?:[\w /+#.-]+(?:,| and | or )\s*)?)$/.test(before)||/^\s*\(?(?:beginner|learning|basic|in progress)\b/.test(after);
+    const state=learning?'Learning':'Mentioned';const prev=found.get(name);
+    if(!prev||prev.state==='Learning'&&state==='Mentioned')found.set(name,{state,evidence:line.trim().slice(0,220)});
+   }
+  }
+ }
+ return found;
+}
+const STOP=new Set('a an and are as at be been but by can could did do does for from had has have he her here him his how i if in into is it its may me my of on or our she so than that the their them then there these they this those through to up us was we were what when where which who will with would you your using use role job work experience years year candidate required preferred qualification qualifications responsibility responsibilities skill skills knowledge ability strong excellent seeking team position opportunity relevant demonstrate familiar proficient'.split(' '));
+const stem=w=>w.length>5&&w.endsWith('ing')?w.slice(0,-3):w.length>5&&w.endsWith('ed')?w.slice(0,-2):w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+function count(t){const words=lower(t).match(/[\p{L}][\p{L}\p{N}+#.-]*/gu)||[];const m=new Map();for(const word of words){const w=stem(word.replace(/[.-]+$/g,''));if(w.length<2||STOP.has(w)||/^\d/.test(w))continue;m.set(w,(m.get(w)||0)+1);}return m;}
+function cosine(a,b){let dot=0,aa=0,bb=0;for(const v of a.values())aa+=v*v;for(const v of b.values())bb+=v*v;for(const [k,v] of a)dot+=v*(b.get(k)||0);return aa&&bb?dot/Math.sqrt(aa*bb):0;}
+function similarities(resume,jd,skills,known){
+ const redact=t=>clean(t).split("\n").filter(l=>!/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:\+\d{1,3}[\s-]*)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b|^\s*(?:name|address|date of birth|gender|age|nationality|marital status)\s*:/i.test(l)).join("\n");
+ const a=count(redact(resume)),b=count(redact(jd)),vocab=new Set([...a.keys(),...b.keys()]);
+ const tf=(m,k)=>m.has(k)?(1+Math.log(m.get(k)))*(Math.log(3/(1+Number(a.has(k))+Number(b.has(k))))+1):0;
+ const aa=new Map([...vocab].map(k=>[k,tf(a,k)])),bb=new Map([...vocab].map(k=>[k,tf(b,k)]));
+ const lexical=cosine(aa,bb);
+ const conceptsA=new Map([...known].map(([k,v])=>[k,v.state==='Learning'?.4:1]));
+ const conceptsB=new Map(skills.map(x=>[x.name,x.weight===2?1:.6]));
+ const concept=cosine(conceptsA,conceptsB);
+ return {lexical:Math.round(lexical*100),concept:Math.round(concept*100),score:Math.round((skills.length?.40*lexical+.60*concept:lexical)*100)};
+}
+function ats(text){
+ const t=clean(text),words=t.trim().split(/\s+/).filter(Boolean).length,lines=t.split('\n');
+ const section=p=>lines.some(l=>p.test(l.trim().replace(/[:\-]$/,'')));
+ const email=/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(t),phone=/(?:\+\d{1,3}[\s-]*)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/.test(t);
+ const metrics=lines.filter(l=>/\b\d+(?:\.\d+)?\s*(?:%|percent|hours?|days?|cases?|records?|users?|clients?|tickets?|projects?|items?|tests?|requests?|minutes?|rows?|datasets?)\b|\d+%/.test(l)).length;
+ const bullets=lines.filter(l=>/^\s*[-•*▪]\s+/.test(l)).length;
+ const badChars=(t.match(/�|\u0000/g)||[]).length;
+ const checks=[
+ {id:'contact',label:'Contact information',weight:15,pass:email,partial:phone&&!email,detail:email?'Email pattern detected.':phone?'Phone pattern detected; no email found.':'Add a professional email address.'},
+ {id:'summary',label:'Professional summary',weight:10,pass:section(/^(?:professional\s+)?(?:summary|profile|objective|about me)$/i),detail:'A clearly labelled summary helps navigation.'},
+ {id:'experience',label:'Experience or projects',weight:20,pass:section(/^(?:work |professional |relevant )?(?:experience|employment|projects|portfolio|work history)$/i),detail:'Use a standard Experience or Projects heading.'},
+ {id:'skills',label:'Skills section',weight:15,pass:section(/^(?:technical |core |key )?(?:skills|competencies|expertise|technologies)$/i),detail:'Group relevant skills under a clear heading.'},
+ {id:'education',label:'Education section',weight:10,pass:section(/^(?:education|qualifications|academic background|training)$/i),detail:'List relevant education or training under a standard heading.'},
+ {id:'metrics',label:'Evidence of impact',weight:15,pass:metrics>=2,partial:metrics===1,detail:metrics+' quantified evidence line(s) detected. Add verified outcomes only.'},
+ {id:'bullets',label:'Readable bullet structure',weight:10,pass:bullets>=2,partial:bullets===1,detail:bullets+' bullet line(s) detected. Favor concise action-led bullets.'},
+ {id:'text',label:'Extractable text and length',weight:5,pass:words>=65&&words<=1500&&badChars===0,partial:words>=35&&badChars===0,detail:words+' words detected; text-only screening cannot inspect original page layout.'}
+ ];
+ return {score:Math.round(checks.reduce((s,c)=>s+c.weight*(c.pass?1:c.partial?.5:0),0)),checks:checks.map(c=>({...c,status:c.pass?'Pass':c.partial?'Review':'Improve'})),words,metrics,bullets};
+}
+function analyze(resume,jd){
+ resume=clean(resume).slice(0,45000);jd=clean(jd).slice(0,30000);
+ if(resume.trim().length<30||jd.trim().length<25)throw new Error('Add at least 30 characters of resume text and 25 characters of job description.');
+ const required=jobSkills(jd),known=resumeSkills(resume);
+ const mapped=required.map(s=>({...s,...(known.get(s.name)||{state:'Missing',evidence:''})}));
+ const den=mapped.reduce((s,x)=>s+x.weight,0),num=mapped.reduce((s,x)=>s+x.weight*(x.state==='Mentioned'?1:x.state==='Learning'?.35:0),0);
+ const coverage=den?Math.round(num/den*100):null;
+ const sim=similarities(resume,jd,required,known);const format=ats(resume);
+ const score=coverage===null?sim.lexical:Math.round(.75*coverage+.25*sim.score);
+ const requiredMissing=mapped.filter(x=>x.weight===2&&x.state!=='Mentioned'),matched=mapped.filter(x=>x.state==='Mentioned'),preferred=mapped.filter(x=>x.weight===1),other=[...known.keys()].filter(k=>!required.some(x=>x.name===k)).sort();
+ const rec=[];
+ if(requiredMissing.length)rec.push({level:'High',title:'Review the required skill gaps',text:'The description requests '+requiredMissing.slice(0,5).map(x=>x.name).join(', ')+'. Add evidence only if you actually have that experience; otherwise treat these as learning goals.'});
+ if(mapped.some(x=>x.state==='Learning'))rec.push({level:'High',title:'Distinguish learning from experience',text:'Keep developing skills separate from hands-on evidence; do not claim professional proficiency without support.'});
+ if(matched.length)rec.push({level:'High',title:'Make matching evidence easier to find',text:'Lead with genuine examples of '+matched.slice(0,4).map(x=>x.name).join(', ')+'. Use the actual tools, context and verified result from your work.'});
+ for(const c of format.checks.filter(c=>c.status!=='Pass'))rec.push({level:c.weight>=15?'High':'Medium',title:c.label,text:c.detail});
+ if(!required.length)rec.push({level:'High',title:'Add a more specific job description',text:'No recognized skills were found, so the match uses lexical similarity only. Add the role’s actual required and preferred skills.'});
+ if(preferred.some(x=>x.state==='Missing'))rec.push({level:'Medium',title:'Review optional strengths',text:'Preferred gaps: '+preferred.filter(x=>x.state==='Missing').slice(0,4).map(x=>x.name).join(', ')+'. These are lower priority than required skills.'});
+ if(rec.length===0)rec.push({level:'Medium',title:'Review evidence and readability',text:'Check your original document manually for layout, truthful phrasing and role relevance.'});
+ return {score,band:score>=70?'Strong alignment':score>=40?'Partial alignment':'Limited alignment',coverage,sim,format,skills:mapped,matched:matched.length,learning:mapped.filter(x=>x.state==='Learning').length,missing:mapped.filter(x=>x.state==='Missing').length,requiredCount:mapped.filter(x=>x.weight===2).length,other,rec,formula:coverage===null?'Lexical similarity only':'75% weighted skill coverage + 25% text/concept similarity'};
+}
+const api={analyze,ats,jobSkills,resumeSkills,similarities,DOMAIN,clean};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CareerLens=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+<script id="fixtures" type="application/json">[
+  {
+    "id": "CL-01",
+    "title": "LLM evaluation specialist · Aligned",
+    "role": "LLM evaluation specialist",
+    "domain": "AI evaluation",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample1@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nLLM evaluation, RLHF, Python, Prompt engineering, Quality assurance, NLP, Data annotation\nExperience\nIndependent synthetic project | 2025–2026\n- Reviewed model responses against authored criteria.\n- Evaluated 120 cases and documented 18 errors.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "LLM evaluation specialist\nPreference labels, evaluation evidence and regression checks.\nRequired skills:\nLLM evaluation, RLHF, Python, Prompt engineering, Quality assurance\nPreferred skills:\nNLP, Data annotation",
+    "expectedSkills": {
+      "LLM evaluation": "Mentioned",
+      "RLHF": "Mentioned",
+      "Python": "Mentioned",
+      "Prompt engineering": "Mentioned",
+      "Quality assurance": "Mentioned",
+      "NLP": "Mentioned",
+      "Data annotation": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-02",
+    "title": "LLM evaluation specialist · Partial",
+    "role": "LLM evaluation specialist",
+    "domain": "AI evaluation",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample1@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nLLM evaluation, RLHF, Python\nCurrently learning Prompt engineering\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "LLM evaluation specialist\nPreference labels, evaluation evidence and regression checks.\nRequired skills:\nLLM evaluation, RLHF, Python, Prompt engineering, Quality assurance\nPreferred skills:\nNLP, Data annotation",
+    "expectedSkills": {
+      "LLM evaluation": "Mentioned",
+      "RLHF": "Mentioned",
+      "Python": "Mentioned",
+      "Prompt engineering": "Learning",
+      "Quality assurance": "Missing"
+    }
+  },
+  {
+    "id": "CL-03",
+    "title": "LLM evaluation specialist · Mismatch",
+    "role": "LLM evaluation specialist",
+    "domain": "AI evaluation",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample1@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "LLM evaluation specialist\nPreference labels, evaluation evidence and regression checks.\nRequired skills:\nLLM evaluation, RLHF, Python, Prompt engineering, Quality assurance\nPreferred skills:\nNLP, Data annotation",
+    "expectedSkills": {
+      "LLM evaluation": "Missing",
+      "RLHF": "Missing",
+      "Python": "Missing",
+      "Prompt engineering": "Missing",
+      "Quality assurance": "Missing"
+    }
+  },
+  {
+    "id": "CL-04",
+    "title": "Backend API developer · Aligned",
+    "role": "Backend API developer",
+    "domain": "Engineering",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample2@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nPython, FastAPI, REST APIs, SQL, Unit testing, Docker, GitHub Actions\nExperience\nIndependent synthetic project | 2025–2026\n- Implemented request validation and endpoint behavior.\n- Reduced failed requests by 14% and covered 25 tests.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Backend API developer\nBuild and test documented application services.\nRequired skills:\nPython, FastAPI, REST APIs, SQL, Unit testing\nPreferred skills:\nDocker, GitHub Actions",
+    "expectedSkills": {
+      "Python": "Mentioned",
+      "FastAPI": "Mentioned",
+      "REST APIs": "Mentioned",
+      "SQL": "Mentioned",
+      "Unit testing": "Mentioned",
+      "Docker": "Mentioned",
+      "GitHub Actions": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-05",
+    "title": "Backend API developer · Partial",
+    "role": "Backend API developer",
+    "domain": "Engineering",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample2@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nPython, FastAPI, REST APIs\nCurrently learning SQL\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Backend API developer\nBuild and test documented application services.\nRequired skills:\nPython, FastAPI, REST APIs, SQL, Unit testing\nPreferred skills:\nDocker, GitHub Actions",
+    "expectedSkills": {
+      "Python": "Mentioned",
+      "FastAPI": "Mentioned",
+      "REST APIs": "Mentioned",
+      "SQL": "Learning",
+      "Unit testing": "Missing"
+    }
+  },
+  {
+    "id": "CL-06",
+    "title": "Backend API developer · Mismatch",
+    "role": "Backend API developer",
+    "domain": "Engineering",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample2@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Backend API developer\nBuild and test documented application services.\nRequired skills:\nPython, FastAPI, REST APIs, SQL, Unit testing\nPreferred skills:\nDocker, GitHub Actions",
+    "expectedSkills": {
+      "Python": "Missing",
+      "FastAPI": "Missing",
+      "REST APIs": "Missing",
+      "SQL": "Missing",
+      "Unit testing": "Missing"
+    }
+  },
+  {
+    "id": "CL-07",
+    "title": "Frontend developer · Aligned",
+    "role": "Frontend developer",
+    "domain": "Engineering",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample3@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nJavaScript, TypeScript, React, HTML, CSS, Accessibility, Unit testing\nExperience\nIndependent synthetic project | 2025–2026\n- Built responsive components and interface states.\n- Implemented 16 components and resolved 12 ui issues.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Frontend developer\nDevelop accessible interfaces and stable client interactions.\nRequired skills:\nJavaScript, TypeScript, React, HTML, CSS\nPreferred skills:\nAccessibility, Unit testing",
+    "expectedSkills": {
+      "JavaScript": "Mentioned",
+      "TypeScript": "Mentioned",
+      "React": "Mentioned",
+      "HTML": "Mentioned",
+      "CSS": "Mentioned",
+      "Accessibility": "Mentioned",
+      "Unit testing": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-08",
+    "title": "Frontend developer · Partial",
+    "role": "Frontend developer",
+    "domain": "Engineering",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample3@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nJavaScript, TypeScript, React\nCurrently learning HTML\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Frontend developer\nDevelop accessible interfaces and stable client interactions.\nRequired skills:\nJavaScript, TypeScript, React, HTML, CSS\nPreferred skills:\nAccessibility, Unit testing",
+    "expectedSkills": {
+      "JavaScript": "Mentioned",
+      "TypeScript": "Mentioned",
+      "React": "Mentioned",
+      "HTML": "Learning",
+      "CSS": "Missing"
+    }
+  },
+  {
+    "id": "CL-09",
+    "title": "Frontend developer · Mismatch",
+    "role": "Frontend developer",
+    "domain": "Engineering",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample3@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Frontend developer\nDevelop accessible interfaces and stable client interactions.\nRequired skills:\nJavaScript, TypeScript, React, HTML, CSS\nPreferred skills:\nAccessibility, Unit testing",
+    "expectedSkills": {
+      "JavaScript": "Missing",
+      "TypeScript": "Missing",
+      "React": "Missing",
+      "HTML": "Missing",
+      "CSS": "Missing"
+    }
+  },
+  {
+    "id": "CL-10",
+    "title": "Business intelligence analyst · Aligned",
+    "role": "Business intelligence analyst",
+    "domain": "Analytics",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample4@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nSQL, Power BI, Data analysis, Data cleaning, Excel, Statistical analysis, Tableau\nExperience\nIndependent synthetic project | 2025–2026\n- Prepared reliable retail reporting.\n- Validated 900 records and delivered 8 reports.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Business intelligence analyst\nMeasure business performance using validated data.\nRequired skills:\nSQL, Power BI, Data analysis, Data cleaning, Excel\nPreferred skills:\nStatistical analysis, Tableau",
+    "expectedSkills": {
+      "SQL": "Mentioned",
+      "Power BI": "Mentioned",
+      "Data analysis": "Mentioned",
+      "Data cleaning": "Mentioned",
+      "Excel": "Mentioned",
+      "Statistical analysis": "Mentioned",
+      "Tableau": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-11",
+    "title": "Business intelligence analyst · Partial",
+    "role": "Business intelligence analyst",
+    "domain": "Analytics",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample4@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nSQL, Power BI, Data analysis\nCurrently learning Data cleaning\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Business intelligence analyst\nMeasure business performance using validated data.\nRequired skills:\nSQL, Power BI, Data analysis, Data cleaning, Excel\nPreferred skills:\nStatistical analysis, Tableau",
+    "expectedSkills": {
+      "SQL": "Mentioned",
+      "Power BI": "Mentioned",
+      "Data analysis": "Mentioned",
+      "Data cleaning": "Learning",
+      "Excel": "Missing"
+    }
+  },
+  {
+    "id": "CL-12",
+    "title": "Business intelligence analyst · Mismatch",
+    "role": "Business intelligence analyst",
+    "domain": "Analytics",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample4@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Business intelligence analyst\nMeasure business performance using validated data.\nRequired skills:\nSQL, Power BI, Data analysis, Data cleaning, Excel\nPreferred skills:\nStatistical analysis, Tableau",
+    "expectedSkills": {
+      "SQL": "Missing",
+      "Power BI": "Missing",
+      "Data analysis": "Missing",
+      "Data cleaning": "Missing",
+      "Excel": "Missing"
+    }
+  },
+  {
+    "id": "CL-13",
+    "title": "Data engineer · Aligned",
+    "role": "Data engineer",
+    "domain": "Analytics",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample5@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nPython, SQL, ETL, PostgreSQL, Data validation, Docker, AWS\nExperience\nIndependent synthetic project | 2025–2026\n- Developed reproducible transformations and validation rules.\n- Processed 1800 rows and reduced run time by 20%.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Data engineer\nBuild maintainable datasets and reliable transformations.\nRequired skills:\nPython, SQL, ETL, PostgreSQL, Data validation\nPreferred skills:\nDocker, AWS",
+    "expectedSkills": {
+      "Python": "Mentioned",
+      "SQL": "Mentioned",
+      "ETL": "Mentioned",
+      "PostgreSQL": "Mentioned",
+      "Data validation": "Mentioned",
+      "Docker": "Mentioned",
+      "AWS": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-14",
+    "title": "Data engineer · Partial",
+    "role": "Data engineer",
+    "domain": "Analytics",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample5@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nPython, SQL, ETL\nCurrently learning PostgreSQL\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Data engineer\nBuild maintainable datasets and reliable transformations.\nRequired skills:\nPython, SQL, ETL, PostgreSQL, Data validation\nPreferred skills:\nDocker, AWS",
+    "expectedSkills": {
+      "Python": "Mentioned",
+      "SQL": "Mentioned",
+      "ETL": "Mentioned",
+      "PostgreSQL": "Learning",
+      "Data validation": "Missing"
+    }
+  },
+  {
+    "id": "CL-15",
+    "title": "Data engineer · Mismatch",
+    "role": "Data engineer",
+    "domain": "Analytics",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample5@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Data engineer\nBuild maintainable datasets and reliable transformations.\nRequired skills:\nPython, SQL, ETL, PostgreSQL, Data validation\nPreferred skills:\nDocker, AWS",
+    "expectedSkills": {
+      "Python": "Missing",
+      "SQL": "Missing",
+      "ETL": "Missing",
+      "PostgreSQL": "Missing",
+      "Data validation": "Missing"
+    }
+  },
+  {
+    "id": "CL-16",
+    "title": "QA automation engineer · Aligned",
+    "role": "QA automation engineer",
+    "domain": "Quality",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample6@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nUnit testing, Test automation, Quality assurance, Git, JavaScript, GitHub Actions, Documentation\nExperience\nIndependent synthetic project | 2025–2026\n- Created repeatable acceptance and regression coverage.\n- Executed 85 tests and isolated 13 failures.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "QA automation engineer\nImprove regression coverage and reproducible defect reports.\nRequired skills:\nUnit testing, Test automation, Quality assurance, Git, JavaScript\nPreferred skills:\nGitHub Actions, Documentation",
+    "expectedSkills": {
+      "Unit testing": "Mentioned",
+      "Test automation": "Mentioned",
+      "Quality assurance": "Mentioned",
+      "Git": "Mentioned",
+      "JavaScript": "Mentioned",
+      "GitHub Actions": "Mentioned",
+      "Documentation": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-17",
+    "title": "QA automation engineer · Partial",
+    "role": "QA automation engineer",
+    "domain": "Quality",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample6@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nUnit testing, Test automation, Quality assurance\nCurrently learning Git\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "QA automation engineer\nImprove regression coverage and reproducible defect reports.\nRequired skills:\nUnit testing, Test automation, Quality assurance, Git, JavaScript\nPreferred skills:\nGitHub Actions, Documentation",
+    "expectedSkills": {
+      "Unit testing": "Mentioned",
+      "Test automation": "Mentioned",
+      "Quality assurance": "Mentioned",
+      "Git": "Learning",
+      "JavaScript": "Missing"
+    }
+  },
+  {
+    "id": "CL-18",
+    "title": "QA automation engineer · Mismatch",
+    "role": "QA automation engineer",
+    "domain": "Quality",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample6@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "QA automation engineer\nImprove regression coverage and reproducible defect reports.\nRequired skills:\nUnit testing, Test automation, Quality assurance, Git, JavaScript\nPreferred skills:\nGitHub Actions, Documentation",
+    "expectedSkills": {
+      "Unit testing": "Missing",
+      "Test automation": "Missing",
+      "Quality assurance": "Missing",
+      "Git": "Missing",
+      "JavaScript": "Missing"
+    }
+  },
+  {
+    "id": "CL-19",
+    "title": "Cloud infrastructure engineer · Aligned",
+    "role": "Cloud infrastructure engineer",
+    "domain": "Engineering",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample7@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nAWS, Docker, Kubernetes, Linux, Terraform, Monitoring, Scripting\nExperience\nIndependent synthetic project | 2025–2026\n- Managed isolated deployment environments.\n- Configured 12 services and reduced recovery time by 18%.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Cloud infrastructure engineer\nMaintain reproducible infrastructure and operating visibility.\nRequired skills:\nAWS, Docker, Kubernetes, Linux, Terraform\nPreferred skills:\nMonitoring, Scripting",
+    "expectedSkills": {
+      "AWS": "Mentioned",
+      "Docker": "Mentioned",
+      "Kubernetes": "Mentioned",
+      "Linux": "Mentioned",
+      "Terraform": "Mentioned",
+      "Monitoring": "Mentioned",
+      "Scripting": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-20",
+    "title": "Cloud infrastructure engineer · Partial",
+    "role": "Cloud infrastructure engineer",
+    "domain": "Engineering",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample7@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nAWS, Docker, Kubernetes\nCurrently learning Linux\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Cloud infrastructure engineer\nMaintain reproducible infrastructure and operating visibility.\nRequired skills:\nAWS, Docker, Kubernetes, Linux, Terraform\nPreferred skills:\nMonitoring, Scripting",
+    "expectedSkills": {
+      "AWS": "Mentioned",
+      "Docker": "Mentioned",
+      "Kubernetes": "Mentioned",
+      "Linux": "Learning",
+      "Terraform": "Missing"
+    }
+  },
+  {
+    "id": "CL-21",
+    "title": "Cloud infrastructure engineer · Mismatch",
+    "role": "Cloud infrastructure engineer",
+    "domain": "Engineering",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample7@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Cloud infrastructure engineer\nMaintain reproducible infrastructure and operating visibility.\nRequired skills:\nAWS, Docker, Kubernetes, Linux, Terraform\nPreferred skills:\nMonitoring, Scripting",
+    "expectedSkills": {
+      "AWS": "Missing",
+      "Docker": "Missing",
+      "Kubernetes": "Missing",
+      "Linux": "Missing",
+      "Terraform": "Missing"
+    }
+  },
+  {
+    "id": "CL-22",
+    "title": "Cybersecurity QA analyst · Aligned",
+    "role": "Cybersecurity QA analyst",
+    "domain": "Security",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample8@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nCybersecurity, Incident response, SIEM, Threat analysis, Access control, Risk assessment, Network security\nExperience\nIndependent synthetic project | 2025–2026\n- Reviewed defensive alert scenarios.\n- Reviewed 64 alerts and documented 11 findings.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Cybersecurity QA analyst\nAssess defensive security evidence and escalate suspicious events.\nRequired skills:\nCybersecurity, Incident response, SIEM, Threat analysis, Access control\nPreferred skills:\nRisk assessment, Network security",
+    "expectedSkills": {
+      "Cybersecurity": "Mentioned",
+      "Incident response": "Mentioned",
+      "SIEM": "Mentioned",
+      "Threat analysis": "Mentioned",
+      "Access control": "Mentioned",
+      "Risk assessment": "Mentioned",
+      "Network security": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-23",
+    "title": "Cybersecurity QA analyst · Partial",
+    "role": "Cybersecurity QA analyst",
+    "domain": "Security",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample8@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nCybersecurity, Incident response, SIEM\nCurrently learning Threat analysis\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Cybersecurity QA analyst\nAssess defensive security evidence and escalate suspicious events.\nRequired skills:\nCybersecurity, Incident response, SIEM, Threat analysis, Access control\nPreferred skills:\nRisk assessment, Network security",
+    "expectedSkills": {
+      "Cybersecurity": "Mentioned",
+      "Incident response": "Mentioned",
+      "SIEM": "Mentioned",
+      "Threat analysis": "Learning",
+      "Access control": "Missing"
+    }
+  },
+  {
+    "id": "CL-24",
+    "title": "Cybersecurity QA analyst · Mismatch",
+    "role": "Cybersecurity QA analyst",
+    "domain": "Security",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample8@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Cybersecurity QA analyst\nAssess defensive security evidence and escalate suspicious events.\nRequired skills:\nCybersecurity, Incident response, SIEM, Threat analysis, Access control\nPreferred skills:\nRisk assessment, Network security",
+    "expectedSkills": {
+      "Cybersecurity": "Missing",
+      "Incident response": "Missing",
+      "SIEM": "Missing",
+      "Threat analysis": "Missing",
+      "Access control": "Missing"
+    }
+  },
+  {
+    "id": "CL-25",
+    "title": "Customer support operations · Aligned",
+    "role": "Customer support operations",
+    "domain": "Operations",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample9@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nCustomer support, CRM, Ticket triage, Technical support, Communication, Documentation, Data privacy\nExperience\nIndependent synthetic project | 2025–2026\n- Organized support requests and verified resolutions.\n- Resolved 48 tickets and reduced follow-up time by 15%.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Customer support operations\nHandle customer requests, document evidence and protect records.\nRequired skills:\nCustomer support, CRM, Ticket triage, Technical support, Communication\nPreferred skills:\nDocumentation, Data privacy",
+    "expectedSkills": {
+      "Customer support": "Mentioned",
+      "CRM": "Mentioned",
+      "Ticket triage": "Mentioned",
+      "Technical support": "Mentioned",
+      "Communication": "Mentioned",
+      "Documentation": "Mentioned",
+      "Data privacy": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-26",
+    "title": "Customer support operations · Partial",
+    "role": "Customer support operations",
+    "domain": "Operations",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample9@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nCustomer support, CRM, Ticket triage\nCurrently learning Technical support\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Customer support operations\nHandle customer requests, document evidence and protect records.\nRequired skills:\nCustomer support, CRM, Ticket triage, Technical support, Communication\nPreferred skills:\nDocumentation, Data privacy",
+    "expectedSkills": {
+      "Customer support": "Mentioned",
+      "CRM": "Mentioned",
+      "Ticket triage": "Mentioned",
+      "Technical support": "Learning",
+      "Communication": "Missing"
+    }
+  },
+  {
+    "id": "CL-27",
+    "title": "Customer support operations · Mismatch",
+    "role": "Customer support operations",
+    "domain": "Operations",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample9@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Customer support operations\nHandle customer requests, document evidence and protect records.\nRequired skills:\nCustomer support, CRM, Ticket triage, Technical support, Communication\nPreferred skills:\nDocumentation, Data privacy",
+    "expectedSkills": {
+      "Customer support": "Missing",
+      "CRM": "Missing",
+      "Ticket triage": "Missing",
+      "Technical support": "Missing",
+      "Communication": "Missing"
+    }
+  },
+  {
+    "id": "CL-28",
+    "title": "Business automation specialist · Aligned",
+    "role": "Business automation specialist",
+    "domain": "Operations",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample10@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nBusiness process automation, Python, REST APIs, Documentation, Stakeholder communication, CRM, Data validation\nExperience\nIndependent synthetic project | 2025–2026\n- Designed auditable workflow drafts.\n- Simulated 12 workflows and verified 32 requests.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Business automation specialist\nBuild maintainable workflow simulations with review gates.\nRequired skills:\nBusiness process automation, Python, REST APIs, Documentation, Stakeholder communication\nPreferred skills:\nCRM, Data validation",
+    "expectedSkills": {
+      "Business process automation": "Mentioned",
+      "Python": "Mentioned",
+      "REST APIs": "Mentioned",
+      "Documentation": "Mentioned",
+      "Stakeholder communication": "Mentioned",
+      "CRM": "Mentioned",
+      "Data validation": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-29",
+    "title": "Business automation specialist · Partial",
+    "role": "Business automation specialist",
+    "domain": "Operations",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample10@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nBusiness process automation, Python, REST APIs\nCurrently learning Documentation\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Business automation specialist\nBuild maintainable workflow simulations with review gates.\nRequired skills:\nBusiness process automation, Python, REST APIs, Documentation, Stakeholder communication\nPreferred skills:\nCRM, Data validation",
+    "expectedSkills": {
+      "Business process automation": "Mentioned",
+      "Python": "Mentioned",
+      "REST APIs": "Mentioned",
+      "Documentation": "Learning",
+      "Stakeholder communication": "Missing"
+    }
+  },
+  {
+    "id": "CL-30",
+    "title": "Business automation specialist · Mismatch",
+    "role": "Business automation specialist",
+    "domain": "Operations",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample10@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Business automation specialist\nBuild maintainable workflow simulations with review gates.\nRequired skills:\nBusiness process automation, Python, REST APIs, Documentation, Stakeholder communication\nPreferred skills:\nCRM, Data validation",
+    "expectedSkills": {
+      "Business process automation": "Missing",
+      "Python": "Missing",
+      "REST APIs": "Missing",
+      "Documentation": "Missing",
+      "Stakeholder communication": "Missing"
+    }
+  },
+  {
+    "id": "CL-31",
+    "title": "Multimodal quality analyst · Aligned",
+    "role": "Multimodal quality analyst",
+    "domain": "Quality",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample11@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nMultimodal evaluation, Image annotation, Audio transcription, Translation QA, Quality assurance, WER/CER, Data annotation\nExperience\nIndependent synthetic project | 2025–2026\n- Reviewed visual and audio candidate outputs.\n- Reviewed 72 cases and corrected 16 labels.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Multimodal quality analyst\nEvaluate multilingual and visual content with transparent evidence.\nRequired skills:\nMultimodal evaluation, Image annotation, Audio transcription, Translation QA, Quality assurance\nPreferred skills:\nWER/CER, Data annotation",
+    "expectedSkills": {
+      "Multimodal evaluation": "Mentioned",
+      "Image annotation": "Mentioned",
+      "Audio transcription": "Mentioned",
+      "Translation QA": "Mentioned",
+      "Quality assurance": "Mentioned",
+      "WER/CER": "Mentioned",
+      "Data annotation": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-32",
+    "title": "Multimodal quality analyst · Partial",
+    "role": "Multimodal quality analyst",
+    "domain": "Quality",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample11@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nMultimodal evaluation, Image annotation, Audio transcription\nCurrently learning Translation QA\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Multimodal quality analyst\nEvaluate multilingual and visual content with transparent evidence.\nRequired skills:\nMultimodal evaluation, Image annotation, Audio transcription, Translation QA, Quality assurance\nPreferred skills:\nWER/CER, Data annotation",
+    "expectedSkills": {
+      "Multimodal evaluation": "Mentioned",
+      "Image annotation": "Mentioned",
+      "Audio transcription": "Mentioned",
+      "Translation QA": "Learning",
+      "Quality assurance": "Missing"
+    }
+  },
+  {
+    "id": "CL-33",
+    "title": "Multimodal quality analyst · Mismatch",
+    "role": "Multimodal quality analyst",
+    "domain": "Quality",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample11@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Multimodal quality analyst\nEvaluate multilingual and visual content with transparent evidence.\nRequired skills:\nMultimodal evaluation, Image annotation, Audio transcription, Translation QA, Quality assurance\nPreferred skills:\nWER/CER, Data annotation",
+    "expectedSkills": {
+      "Multimodal evaluation": "Missing",
+      "Image annotation": "Missing",
+      "Audio transcription": "Missing",
+      "Translation QA": "Missing",
+      "Quality assurance": "Missing"
+    }
+  },
+  {
+    "id": "CL-34",
+    "title": "Content and marketing analyst · Aligned",
+    "role": "Content and marketing analyst",
+    "domain": "Creative",
+    "variant": "Aligned",
+    "expected": "Strong alignment",
+    "resume": "Alex Morgan | sample12@example.com\nSummary\nPortfolio practitioner with demonstrated project experience and clear written evidence.\nSkills\nCopywriting, SEO, Content strategy, Social media, Data analysis, A/B testing, Reporting\nExperience\nIndependent synthetic project | 2025–2026\n- Prepared editorial experiments and campaign summaries.\n- Reviewed 27 items and recorded 9 findings.\n- Produced a reproducible project summary and review notes.\nEducation\nExample technical training programme.",
+    "jd": "Content and marketing analyst\nMeasure content performance and plan documented improvements.\nRequired skills:\nCopywriting, SEO, Content strategy, Social media, Data analysis\nPreferred skills:\nA/B testing, Reporting",
+    "expectedSkills": {
+      "Copywriting": "Mentioned",
+      "SEO": "Mentioned",
+      "Content strategy": "Mentioned",
+      "Social media": "Mentioned",
+      "Data analysis": "Mentioned",
+      "A/B testing": "Mentioned",
+      "Reporting": "Mentioned"
+    }
+  },
+  {
+    "id": "CL-35",
+    "title": "Content and marketing analyst · Partial",
+    "role": "Content and marketing analyst",
+    "domain": "Creative",
+    "variant": "Partial",
+    "expected": "Partial alignment",
+    "resume": "Jordan Lee | sample12@example.com\nSummary\nEarly-career practitioner building relevant experience in individual projects.\nSkills\nCopywriting, SEO, Content strategy\nCurrently learning Social media\nExperience\nPortfolio exercise | 2026\n- Practiced a small component and recorded observations.\n- Reviewed 8 cases with a mentor.\nEducation\nExample professional learning programme.",
+    "jd": "Content and marketing analyst\nMeasure content performance and plan documented improvements.\nRequired skills:\nCopywriting, SEO, Content strategy, Social media, Data analysis\nPreferred skills:\nA/B testing, Reporting",
+    "expectedSkills": {
+      "Copywriting": "Mentioned",
+      "SEO": "Mentioned",
+      "Content strategy": "Mentioned",
+      "Social media": "Learning",
+      "Data analysis": "Missing"
+    }
+  },
+  {
+    "id": "CL-36",
+    "title": "Content and marketing analyst · Mismatch",
+    "role": "Content and marketing analyst",
+    "domain": "Creative",
+    "variant": "Mismatch",
+    "expected": "Limited alignment",
+    "resume": "Riley Patel | sample12@example.com\nSummary\nVolunteer in community gardening and event logistics.\nSkills\nPlant care, event setup, inventory counting, visitor assistance.\nExperience\nCommunity garden | 2025\n- Arranged planting beds and checked equipment.\n- Organized 14 weekend events and maintained 35 plants.\nEducation\nCommunity horticulture short course.",
+    "jd": "Content and marketing analyst\nMeasure content performance and plan documented improvements.\nRequired skills:\nCopywriting, SEO, Content strategy, Social media, Data analysis\nPreferred skills:\nA/B testing, Reporting",
+    "expectedSkills": {
+      "Copywriting": "Missing",
+      "SEO": "Missing",
+      "Content strategy": "Missing",
+      "Social media": "Missing",
+      "Data analysis": "Missing"
+    }
+  }
+]
+</script>
+<script>'use strict';
+const E=window.CareerLens,CASES=JSON.parse(document.getElementById('fixtures').textContent),$=s=>document.getElementById(s);
+let report=null,analysisSource='Example CL-01',activeSkill='all',benchRows=[],currentPage='workspace',dirty=false;
+const safe=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=n=>n===null?'—':n+'%';const bar=n=>'<div class="bar" aria-hidden="true"><span style="width:'+Math.min(100,Math.max(0,n||0))+'%"></span></div>';
+const badge=(label,kind='')=>'<span class="badge '+kind+'">'+safe(label)+'</span>';
+const metric=(label,val,micro,progress,primary=false)=>'<article class="panel metric '+(primary?'primarymetric':'')+'"><div class="label">'+safe(label)+'</div><strong>'+safe(val)+'</strong>'+(progress!==undefined?bar(progress):'')+'<div class="micro">'+safe(micro)+'</div></article>';
+const wordcount=t=>t.trim()?t.trim().split(/\s+/).length:0;
+function status(t){$('message').textContent=t;}
+function error(t){$('error').textContent=t;$('error').hidden=!t;}
+function counts(){$('resume-count').textContent=wordcount($('resume').value)+' words';$('jd-count').textContent=wordcount($('jd').value)+' words';}
+function stale(){dirty=true;report=null;$('results').hidden=true;$('empty-results').hidden=false;status('Inputs changed. Select Analyze match to refresh the report.');counts();}
+function page(p,scroll=true){currentPage=p;for(const x of ['workspace','benchmark','method'])$('page-'+x).hidden=x!==p;document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.page===p;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});$('crumb').textContent=({workspace:'Resume analyzer',benchmark:'Evaluation cases',method:'Methodology'})[p];if(p==='benchmark'&&!benchRows.length)benchmark();if(scroll)window.scrollTo({top:0,behavior:'auto'});}
+function loadCase(c,scroll=true){$('resume').value=c.resume;$('jd').value=c.jd;$('file-info').textContent='Synthetic example · '+c.id;$('role-select').value=c.role;analysisSource='Synthetic example · '+c.id+' · '+c.variant;activeSkill='all';counts();page('workspace',scroll);analyze(false);}
+function analyze(scroll=true){error('');try{report=E.analyze($('resume').value,$('jd').value);dirty=false;$('empty-results').hidden=true;$('results').hidden=false;renderReport();status('Analysis complete · calculated locally.');if(scroll)$('results').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){report=null;$('results').hidden=true;$('empty-results').hidden=false;error(e.message);status('');}}
+function renderReport(){
+ const r=report;$('result-caption').textContent=analysisSource+' · '+r.formula;
+ $('metrics').innerHTML=metric('Job match',pct(r.score),r.band,r.score,true)+metric('ATS readability',pct(r.format.score),r.format.checks.filter(c=>c.status==='Pass').length+' of 8 checks passed',r.format.score)+metric('Weighted skill coverage',pct(r.coverage),r.matched+' mentioned · '+r.learning+' learning',r.coverage||0)+metric('Skill gaps',String(r.missing),r.requiredCount+' required · '+r.skills.length+' total',undefined);
+ $('skill-total').textContent=r.skills.length+' skills detected';renderSkills();
+ $('ats-count').textContent=r.format.checks.filter(x=>x.status==='Pass').length+'/8 passed';
+ $('ats-list').innerHTML=r.format.checks.map(c=>{const cl=c.status==='Pass'?'':c.status==='Review'?'review':'fail';return '<div class="checkrow"><span class="symbol '+cl+'">'+(c.status==='Pass'?'✓':c.status==='Review'?'!':'–')+'</span><div><b>'+safe(c.label)+'</b><p>'+safe(c.detail)+'</p></div>'+badge(c.status,cl)+'</div>'}).join('');
+ $('similarities').innerHTML=[['TF-IDF lexical similarity',r.sim.lexical,'Word and term overlap after normalization.'],['Concept-aware semantic similarity',r.sim.concept,'Cosine across recognized skill concepts and aliases.']].map(([name,v,d])=>'<div><label><span>'+name+'</span><b>'+pct(v)+'</b></label>'+bar(v)+'<p>'+d+'</p></div>').join('');
+ $('formula').textContent='Combined similarity: '+pct(r.sim.score)+' · Match formula: '+r.formula+'. Not an embedding model or an interview probability.';
+ $('recommendations').innerHTML=r.rec.map(c=>'<article class="rec">'+badge(c.level+' priority',c.level==='High'?'review':'neutral')+'<b>'+safe(c.title)+'</b><p>'+safe(c.text)+'</p></article>').join('');
+}
+function renderSkills(){
+ if(!report)return;
+ document.querySelectorAll('[data-skill]').forEach(b=>{b.classList.toggle('active',b.dataset.skill===activeSkill);b.setAttribute('aria-pressed',b.dataset.skill===activeSkill)});
+ const selected=report.skills.filter(x=>activeSkill==='all'||x.state===activeSkill);
+ $('skill-list').innerHTML=selected.map(x=>'<div class="require-row"><div><b>'+safe(x.name)+'</b> '+badge(x.priority,'req')+'<small>'+safe(x.state==='Missing'?'No matching experience found in the text.':x.evidence)+'</small></div>'+badge(x.state==='Mentioned'?'Matched':x.state,x.state==='Missing'?'missing':x.state==='Learning'?'learning':'')+'</div>').join('')||'<p class="empty">'+(report.skills.length?'No skills in this filter.':'No recognized skill concepts in the job description.')+'</p>';
+ if(activeSkill==='all'&&report.other.length)$('skill-list').innerHTML+='<p class="help-inline"><b>Other resume skills</b></p><div class="chips">'+report.other.map(s=>'<span class="chip">'+safe(s)+'</span>').join('')+'</div>';
+}
+function benchmark(){benchRows=CASES.map(c=>{const r=E.analyze(c.resume,c.jd),issues=Object.entries(c.expectedSkills).filter(([k,v])=>r.skills.find(s=>s.name===k)?.state!==v).map(([k,v])=>k+': expected '+v);return {...c,score:r.score,actual:r.band,skillErrors:issues,passed:r.band===c.expected&&!issues.length}});const passed=benchRows.filter(x=>x.passed).length;const avg=Math.round(benchRows.reduce((a,x)=>a+x.score,0)/benchRows.length);$('benchmark-metrics').innerHTML=metric('Fixture agreement',passed+'/'+benchRows.length,'Expected bands + skill-state assertions',passed/benchRows.length*100,true)+metric('Role families','12','Distinct role descriptions')+metric('Alignment variants','3','Aligned · partial · mismatch')+metric('Mean match score',pct(avg),'Synthetic regression corpus',avg);renderBenchmark();}
+function renderBenchmark(){const q=$('bench-search').value.trim().toLowerCase(),domain=$('bench-domain').value,v=$('bench-variant').value;const rows=benchRows.filter(c=>(domain==='all'||c.domain===domain)&&(v==='all'||c.variant===v)&&(!q||[c.role,c.id,c.domain,c.variant].join(' ').toLowerCase().includes(q)));$('case-count').textContent=rows.length+' of '+CASES.length+' cases';$('benchmark-table').innerHTML=rows.map(x=>'<tr><td><strong>'+safe(x.id)+'</strong><span class="muted small">'+safe(x.domain)+'</span></td><td><strong>'+safe(x.role)+'</strong><span class="muted small">'+safe(x.variant)+'</span></td><td>'+safe(x.expected)+'</td><td>'+safe(x.actual)+'</td><td><strong>'+pct(x.score)+'</strong></td><td>'+badge(x.passed?'PASS':'FAIL',x.passed?'':'fail')+'</td><td><button class="btn case-open" data-case="'+safe(x.id)+'">Open case</button></td></tr>').join('')||'<tr><td colspan="7" class="empty">No matching cases. Clear or change your filters.</td></tr>';}
+const formulaSafe=v=>/^[=+@-]/.test(String(v))?"'"+String(v):String(v);
+function csv(rows){return rows.map(row=>row.map(v=>'"'+formulaSafe(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');}
+function download(filename,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function publicReport(){if(!report)return null;return {project:'CareerLens',version:'1.0',scope:'Candidate self-review; heuristic, not hiring prediction',analysisSource,generatedAt:new Date().toISOString(),...report};}
+async function extractDocx(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);let eocd=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+ if(eocd<0)throw Error('Not a valid DOCX ZIP file.');
+ let pos=view.getUint32(eocd+16,true),n=view.getUint16(eocd+10,true);if(n>5000)throw Error('DOCX has too many entries.');
+ for(let i=0;i<n;i++){
+  if(pos+46>bytes.length||view.getUint32(pos,true)!==0x02014b50)break;
+  let method=view.getUint16(pos+10,true),compressed=view.getUint32(pos+20,true),size=view.getUint32(pos+24,true),len=view.getUint16(pos+28,true),extra=view.getUint16(pos+30,true),comment=view.getUint16(pos+32,true),offset=view.getUint32(pos+42,true);
+  const name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+len));pos+=46+len+extra+comment;
+  if(name!=='word/document.xml')continue;
+  if(size>4000000||compressed>4000000||offset+30>bytes.length)throw Error('DOCX text is too large or invalid.');
+  const start=offset+30+view.getUint16(offset+26,true)+view.getUint16(offset+28,true);if(start+compressed>bytes.length)throw Error('Invalid DOCX data.');
+  let xmlBytes=bytes.slice(start,start+compressed);
+  if(method===8){const reader=new Blob([xmlBytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();const chunks=[];let total=0;while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>4000000){await reader.cancel();throw Error('DOCX expanded text exceeds the limit.');}chunks.push(value);}xmlBytes=new Uint8Array(total);let k=0;for(const part of chunks){xmlBytes.set(part,k);k+=part.length;}}
+  else if(method!==0)throw Error('Unsupported DOCX compression.');
+  const doc=new DOMParser().parseFromString(new TextDecoder().decode(xmlBytes),'application/xml');if(doc.querySelector('parsererror'))throw Error('Could not read DOCX text.');
+  const paras=[...doc.getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join(''));
+  return paras.join('\n');
+ }
+ throw Error('No Word document text found.');
+}
+async function extractPdf(file){
+ let pdfjs;try{pdfjs=await import('./vendor/pdf.mjs');}catch{throw Error('PDF parser is not available in this build. Paste the text or use DOCX/TXT.');}
+ pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.mjs',location.href).href;
+ const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,useWorkerFetch:false,standardFontDataUrl:new URL('./vendor/standard_fonts/',location.href).href,cMapUrl:new URL('./vendor/cmaps/',location.href).href,cMapPacked:true});
+ let doc;try{doc=await task.promise;if(doc.numPages>25)throw Error('PDF exceeds the 25-page limit.');const pages=[];for(let p=1;p<=doc.numPages;p++){const page=await doc.getPage(p),content=await page.getTextContent();let txt='',lastY=null;for(const x of content.items){if(typeof x.str!=='string')continue;const y=x.transform?.[5];if(lastY!==null&&y!==undefined&&Math.abs(y-lastY)>3)txt+='\n';else if(txt&&!txt.endsWith('\n'))txt+=' ';txt+=x.str;if(x.hasEOL)txt+='\n';lastY=y??null;}pages.push(txt);}return pages.join('\n\n');}finally{if(doc)await doc.destroy();else await task.destroy();}
+}
+async function importFile(f){
+ if(!f)return;error('');if(f.size>8*1024*1024){error('File is larger than 8 MB. Use a smaller file or paste the text.');return;}
+ $('choose-file').disabled=true;status('Extracting text locally…');try{const ext=f.name.split('.').pop().toLowerCase();let t;if(ext==='txt'||ext==='md')t=await f.text();else if(ext==='docx')t=await extractDocx(f);else if(ext==='pdf')t=await extractPdf(f);else throw Error('Choose PDF, DOCX, TXT or Markdown.');t=E.clean(t).trim();if(t.length<30)throw Error('No readable text found. If this is a scanned PDF, use OCR separately or paste the resume text.');$('resume').value=t.slice(0,45000);$('file-info').textContent=f.name+' · extracted locally';analysisSource='Your local input';stale();status('Text imported. Review the extraction and select Analyze match.'+(t.length>45000?' Text was truncated to 45,000 characters.':''));}catch(e){error(e.message||'File could not be extracted.');status('File import did not complete.');}finally{$('choose-file').disabled=false;$('file').value='';}
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+$('brand').addEventListener('click',e=>{e.preventDefault();page('workspace')});
+$('example').onclick=()=>loadCase(CASES[0]);$('analyze').onclick=()=>{if(dirty)analysisSource='Your local input';analyze();};
+for(const id of ['resume','jd'])$(id).addEventListener('input',()=>{analysisSource='Your local input';stale();error('');});
+for(const [btn,field] of [['clear-resume','resume'],['clear-jd','jd']])$(btn).onclick=()=>{$(field).value='';analysisSource='Your local input';if(field==='resume')$('file-info').textContent='PDF, DOCX, TXT, MD · up to 8 MB';stale();error('');};
+$('reset').onclick=()=>{$('resume').value='';$('jd').value='';$('file-info').textContent='PDF, DOCX, TXT, MD · up to 8 MB';$('role-select').value='';analysisSource='Your local input';stale();error('');status('Inputs and analysis cleared.');};
+$('choose-file').onclick=()=>$('file').click();$('file').onchange=()=>importFile($('file').files[0]);
+for(const c of CASES.filter(c=>c.variant==='Aligned'))$('role-select').add(new Option(c.role,c.role));
+$('role-select').onchange=e=>{const c=CASES.find(c=>c.role===e.target.value&&c.variant==='Aligned');if(c){$('jd').value=c.jd;analysisSource='Your local input';stale();error('');}};
+$('skill-count').textContent=Object.keys(E.DOMAIN).length;
+$('skill-filters').onclick=e=>{const b=e.target.closest('[data-skill]');if(b){activeSkill=b.dataset.skill;renderSkills();}};
+$('copy-report').onclick=async()=>{if(!report)return;try{await navigator.clipboard.writeText(report.rec.map(x=>x.title+'\n'+x.text).join('\n\n'));status('Recommendations copied.');$('copy-report').textContent='✓ Copied';setTimeout(()=>$('copy-report').textContent='Copy recommendations',1600);}catch{status('Clipboard unavailable; export the report instead.');}};
+$('export-json').onclick=()=>{if(report)download('careerlens-report.json',JSON.stringify(publicReport(),null,2),'application/json');};
+$('export-csv').onclick=()=>{if(report)download('careerlens-skill-gaps.csv',csv([['Skill','Priority','Status','Resume evidence','Job evidence'],...report.skills.map(x=>[x.name,x.priority,x.state,x.evidence,x.source])]),'text/csv;charset=utf-8');};
+for(const domain of [...new Set(CASES.map(c=>c.domain))].sort())$('bench-domain').add(new Option(domain,domain));
+$('run-benchmark').onclick=benchmark;$('bench-search').oninput=renderBenchmark;$('bench-domain').onchange=renderBenchmark;$('bench-variant').onchange=renderBenchmark;
+$('benchmark-table').onclick=e=>{const btn=e.target.closest('[data-case]');if(btn){const c=CASES.find(x=>x.id===btn.dataset.case);if(c)loadCase(c);}};
+$('export-bench').onclick=()=>download('careerlens-benchmark.csv',csv([['Case','Role','Variant','Expected','Actual','Score','Passed','Skill errors'],...benchRows.map(x=>[x.id,x.role,x.variant,x.expected,x.actual,x.score,x.passed,x.skillErrors.join('; ')])]),'text/csv;charset=utf-8');
+loadCase(CASES[0],false);page('workspace',false);
+</script>
+</body></html>
